@@ -95,7 +95,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-xl border border-slate-200">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-xl font-bold text-slate-900">
-                Pasang Pengingat Ramadan
+                Pasang Kampung Ramadhan 2027 Japrax
               </h3>
               <button
                 type="button"
@@ -109,7 +109,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <p className="mt-3 text-sm leading-relaxed text-slate-700">
               Buka menu browser (ikon titik tiga di Chrome/Edge), lalu pilih{' '}
               <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong> agar
-              Pengingat Ramadan dapat dibuka langsung seperti aplikasi Android.
+              Kampung Ramadhan 2027 Japrax dapat dibuka langsung seperti aplikasi Android.
             </p>
             <button
               type="button"

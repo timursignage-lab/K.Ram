@@ -11,7 +11,6 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'icon.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -19,10 +18,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Pengingat Ramadan',
-          short_name: 'Ramadan',
+          name: 'Kampung Ramadhan 2027 Japrax',
+          short_name: 'Kampung Ramadhan 2027 Japrax',
           description:
-            'Jadwal imsakiyah, waktu sholat Kemenag RI, alarm sahur dan berbuka puasa, serta hadis sahih 30 hari Ramadan.',
+            'Aplikasi resmi Kampung Ramadhan 2027 Japrax: jadwal imsakiyah Kemenag RI, alarm sahur dan berbuka, info bazar & kupon promo, serta hadis sahih 30 hari Ramadan.',
           theme_color: '#065F46',
           background_color: '#F8FAF9',
           display: 'standalone',

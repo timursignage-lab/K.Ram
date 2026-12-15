@@ -238,7 +238,7 @@ export function useRamadanStore() {
             typeof Notification !== 'undefined' &&
             Notification.permission === 'granted'
           ) {
-            new Notification('Pengingat Ramadan', {
+            new Notification('Kampung Ramadhan 2027 Japrax', {
               body: `${slot.label} · ${slotHHMM} ${city.tzLabel} (${city.name})`,
               icon: '/pwa-192x192.png',
             });

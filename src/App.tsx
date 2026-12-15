@@ -77,9 +77,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('hari-ini')}
-            className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-base sm:text-lg font-extrabold tracking-tight text-slate-950 truncate min-w-0 cursor-pointer text-left"
           >
-            Pengingat Ramadan
+            Kampung Ramadhan 2027 Japrax
           </button>
 
           {/* Zone 2: Desktop Nav Links */}
