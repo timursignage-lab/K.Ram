@@ -1,0 +1,6 @@
+{
+  "name": "KlinKilat Laundry",
+  "description": "Aplikasi kasir dan manajemen laundry mobile-first untuk Android dengan nota digital WhatsApp, pelacakan status cucian, manajemen pelanggan, dan laporan omzet real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

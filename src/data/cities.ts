@@ -1,0 +1,128 @@
+import { CityLocation } from '../types';
+
+export const EVENT_LOGO_URL = '/assets/aistudio/logo_event_KRam_8b635ef7.png';
+export const SPONSOR_KREATIVORA_URL = '/assets/aistudio/kreativora_logo_f1f43176.png';
+export const SPONSOR_WILDZIBRIL_URL = '/assets/aistudio/wj_f99b2be1.png';
+export const SPONSOR_BSJ_URL = '/assets/aistudio/BSJ_logo_Pro_12c99147.png';
+export const HERO_BG_IMAGE_URL =
+  '/assets/aistudio/Jayapura_Kampung_Ramadan_Under_the_Moon_9f150cc7.png';
+
+export const INDONESIAN_CITIES: CityLocation[] = [
+  {
+    id: 'jayapura',
+    name: 'Kota Jayapura',
+    province: 'Papua',
+    latitude: -2.5916,
+    longitude: 140.669,
+    timeZone: 'Asia/Jayapura',
+    tzLabel: 'WIT',
+  },
+  {
+    id: 'sentani',
+    name: 'Sentani (Kab. Jayapura)',
+    province: 'Papua',
+    latitude: -2.5672,
+    longitude: 140.515,
+    timeZone: 'Asia/Jayapura',
+    tzLabel: 'WIT',
+  },
+  {
+    id: 'sorong',
+    name: 'Kota Sorong',
+    province: 'Papua Barat Daya',
+    latitude: -0.8762,
+    longitude: 131.2558,
+    timeZone: 'Asia/Jayapura',
+    tzLabel: 'WIT',
+  },
+  {
+    id: 'merauke',
+    name: 'Merauke',
+    province: 'Papua Selatan',
+    latitude: -8.4932,
+    longitude: 140.4018,
+    timeZone: 'Asia/Jayapura',
+    tzLabel: 'WIT',
+  },
+  {
+    id: 'ambon',
+    name: 'Kota Ambon',
+    province: 'Maluku',
+    latitude: -3.6954,
+    longitude: 128.1814,
+    timeZone: 'Asia/Jayapura',
+    tzLabel: 'WIT',
+  },
+  {
+    id: 'makassar',
+    name: 'Kota Makassar',
+    province: 'Sulawesi Selatan',
+    latitude: -5.1477,
+    longitude: 119.4327,
+    timeZone: 'Asia/Makassar',
+    tzLabel: 'WITA',
+  },
+  {
+    id: 'denpasar',
+    name: 'Kota Denpasar',
+    province: 'Bali',
+    latitude: -8.6705,
+    longitude: 115.2126,
+    timeZone: 'Asia/Makassar',
+    tzLabel: 'WITA',
+  },
+  {
+    id: 'balikpapan',
+    name: 'Kota Balikpapan',
+    province: 'Kalimantan Timur',
+    latitude: -1.2379,
+    longitude: 116.8529,
+    timeZone: 'Asia/Makassar',
+    tzLabel: 'WITA',
+  },
+  {
+    id: 'jakarta',
+    name: 'DKI Jakarta',
+    province: 'DKI Jakarta',
+    latitude: -6.2088,
+    longitude: 106.8456,
+    timeZone: 'Asia/Jakarta',
+    tzLabel: 'WIB',
+  },
+  {
+    id: 'bandung',
+    name: 'Kota Bandung',
+    province: 'Jawa Barat',
+    latitude: -6.9175,
+    longitude: 107.6191,
+    timeZone: 'Asia/Jakarta',
+    tzLabel: 'WIB',
+  },
+  {
+    id: 'yogyakarta',
+    name: 'DI Yogyakarta',
+    province: 'DI Yogyakarta',
+    latitude: -7.7956,
+    longitude: 110.3695,
+    timeZone: 'Asia/Jakarta',
+    tzLabel: 'WIB',
+  },
+  {
+    id: 'surabaya',
+    name: 'Kota Surabaya',
+    province: 'Jawa Timur',
+    latitude: -7.2575,
+    longitude: 112.7521,
+    timeZone: 'Asia/Jakarta',
+    tzLabel: 'WIB',
+  },
+  {
+    id: 'medan',
+    name: 'Kota Medan',
+    province: 'Sumatera Utara',
+    latitude: 3.5952,
+    longitude: 98.6722,
+    timeZone: 'Asia/Jakarta',
+    tzLabel: 'WIB',
+  },
+];
