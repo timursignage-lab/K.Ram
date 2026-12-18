@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { INDONESIAN_CITIES } from '../data/cities';
 import {
+  ActiveAlarmEvent,
   AlarmKey,
   CityLocation,
   ClaimedVoucherRecord,
@@ -22,6 +23,7 @@ const VOUCHERS_STORAGE_KEY = 'pengingat_ramadan_vouchers_v1';
 const BOOKMARKS_STORAGE_KEY = 'pengingat_ramadan_event_bookmarks_v1';
 const IBADAH_STORAGE_KEY = 'pengingat_ramadan_ibadah_v1';
 const TASBIH_STORAGE_KEY = 'pengingat_ramadan_tasbih_v1';
+const QUIZ_STORAGE_KEY = 'pengingat_ramadan_quiz_v1';
 
 export const DEFAULT_RAMADAN_SETTINGS: RamadanSettings = {
   cityId: 'jayapura',
@@ -87,10 +89,14 @@ export function useRamadanStore() {
   const [tasbihState, setTasbihState] = useState<{ count: number; target: 33 | 99 }>(() =>
     loadJson<{ count: number; target: 33 | 99 }>(TASBIH_STORAGE_KEY, { count: 0, target: 33 })
   );
+  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>(() =>
+    loadJson<Record<number, number>>(QUIZ_STORAGE_KEY, {})
+  );
 
   const [now, setNow] = useState<Date>(() => new Date());
   const [isPlayingTestAlarm, setIsPlayingTestAlarm] = useState(false);
   const [activeAlarmBanner, setActiveAlarmBanner] = useState<string | null>(null);
+  const [activeAlarmEvent, setActiveAlarmEvent] = useState<ActiveAlarmEvent | null>(null);
   const [selectedHadisDay, setSelectedHadisDay] = useState<number>(1);
   const firedKeysRef = useRef<Set<string>>(new Set());
 
@@ -140,6 +146,14 @@ export function useRamadanStore() {
       // Ignore
     }
   }, [tasbihState]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(quizAnswers));
+    } catch {
+      // Ignore
+    }
+  }, [quizAnswers]);
 
   const city: CityLocation = useMemo(() => {
     if (settings.customLocation) return settings.customLocation;
@@ -231,6 +245,11 @@ export function useRamadanStore() {
         if (now.getSeconds() <= 5) {
           firedKeysRef.current.add(fireId);
           setActiveAlarmBanner(`${slot.label} (${slotHHMM} ${city.tzLabel})`);
+          setActiveAlarmEvent({
+            key: slot.key,
+            label: slot.label,
+            timeStr: `${slotHHMM} ${city.tzLabel}`,
+          });
           playAlarmChime();
 
           if (
@@ -269,11 +288,38 @@ export function useRamadanStore() {
     if (isPlayingTestAlarm) {
       stopAlarmSound();
       setIsPlayingTestAlarm(false);
+      setActiveAlarmEvent(null);
     } else {
+      const sahurTimeStr = `${formatTimeInZone(todayTimes.sahurAlarm, city.timeZone)} ${city.tzLabel}`;
       setIsPlayingTestAlarm(true);
+      setActiveAlarmEvent({
+        key: 'sahur',
+        label: 'Alarm Sahur',
+        timeStr: sahurTimeStr,
+        isDemo: true,
+      });
       playAlarmChime(() => setIsPlayingTestAlarm(false));
     }
-  }, [isPlayingTestAlarm]);
+  }, [isPlayingTestAlarm, todayTimes.sahurAlarm, city.timeZone, city.tzLabel]);
+
+  const triggerBerbukaPreview = useCallback(() => {
+    const maghribTimeStr = `${formatTimeInZone(todayTimes.maghrib, city.timeZone)} ${city.tzLabel}`;
+    setIsPlayingTestAlarm(true);
+    setActiveAlarmEvent({
+      key: 'maghrib',
+      label: 'Waktu Maghrib / Berbuka',
+      timeStr: maghribTimeStr,
+      isDemo: true,
+    });
+    playAlarmChime(() => setIsPlayingTestAlarm(false));
+  }, [todayTimes.maghrib, city.timeZone, city.tzLabel]);
+
+  const dismissAlarmEvent = useCallback(() => {
+    stopAlarmSound();
+    setIsPlayingTestAlarm(false);
+    setActiveAlarmEvent(null);
+    setActiveAlarmBanner(null);
+  }, []);
 
   const updateSettings = useCallback((patch: Partial<RamadanSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
@@ -398,6 +444,10 @@ export function useRamadanStore() {
     setTasbihState({ count: 0, target });
   }, []);
 
+  const submitQuizAnswer = useCallback((day: number, optionIndex: number) => {
+    setQuizAnswers((prev) => ({ ...prev, [day]: optionIndex }));
+  }, []);
+
   return {
     settings,
     city,
@@ -410,9 +460,12 @@ export function useRamadanStore() {
     setSelectedHadisDay,
     isPlayingTestAlarm,
     activeAlarmBanner,
+    activeAlarmEvent,
     dismissAlarmBanner: () => setActiveAlarmBanner(null),
+    dismissAlarmEvent,
     toggleAlarm,
     toggleTestAlarm,
+    triggerBerbukaPreview,
     updateSettings,
     resetSettings,
     requestNotificationPermission,
@@ -427,5 +480,7 @@ export function useRamadanStore() {
     incrementTasbih,
     resetTasbih,
     setTasbihTarget,
+    quizAnswers,
+    submitQuizAnswer,
   };
 }

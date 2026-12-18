@@ -9,6 +9,7 @@ import {
   getCompassDirectionId,
 } from '../utils/prayerTimes';
 import { ResilientImage } from './ResilientImage';
+import { SponsorLogosBar } from './SponsorLogosBar';
 
 interface HadisViewProps {
   city: CityLocation;
@@ -205,55 +206,69 @@ export const HadisView: React.FC<HadisViewProps> = ({
 
       {/* SubTab 1: Kutipan 30 Hari */}
       {subTab === 'kutipan' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredQuotes.map((q) => {
-            const active = q.day === selectedDay;
-            return (
-              <button
-                key={q.day}
-                type="button"
-                onClick={() => onSelectDay(q.day)}
-                className={`text-left rounded-2xl border p-5 space-y-2.5 transition-all cursor-pointer ${
-                  active
-                    ? 'bg-emerald-50/70 border-emerald-800 shadow-sm'
-                    : 'bg-white border-slate-200 hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono-num font-bold text-emerald-800">
-                    Hari ke-{q.day}
-                  </span>
-                  <span className="text-slate-500">{jenisLabel(q.jenis)}</span>
-                </div>
-                <p className="text-base font-medium text-slate-900 leading-relaxed">
-                  “{q.isi}”
-                </p>
-                <p className="text-xs text-slate-600">Sumber: {q.sumber}</p>
-              </button>
-            );
-          })}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredQuotes.map((q) => {
+              const active = q.day === selectedDay;
+              return (
+                <button
+                  key={q.day}
+                  type="button"
+                  onClick={() => onSelectDay(q.day)}
+                  className={`text-left rounded-2xl border p-5 space-y-2.5 transition-all cursor-pointer ${
+                    active
+                      ? 'bg-emerald-50/70 border-emerald-800 shadow-sm'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono-num font-bold text-emerald-800">
+                      Hari ke-{q.day}
+                    </span>
+                    <span className="text-slate-500">{jenisLabel(q.jenis)}</span>
+                  </div>
+                  <p className="text-base font-medium text-slate-900 leading-relaxed">
+                    “{q.isi}”
+                  </p>
+                  <p className="text-xs text-slate-600">Sumber: {q.sumber}</p>
+                </button>
+              );
+            })}
+          </div>
+          <SponsorLogosBar
+            label="Sponsor Pendukung Kutipan & Hadis Harian"
+            variant="light"
+            compact
+          />
         </div>
       )}
 
       {/* SubTab 2: Daftar 30 Hadis */}
       {subTab === 'hadis' && (
-        <div className="rounded-2xl bg-white border border-slate-200 divide-y divide-slate-100 overflow-hidden">
-          {filteredHadis.map((h) => (
-            <div key={h.no} className="p-5 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="font-mono-num font-bold text-emerald-800">
-                  Hadis #{h.no}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="font-medium text-slate-700">Perawi: {h.perawi}</span>
-                <span aria-hidden="true">·</span>
-                <span>{h.riwayat}</span>
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-white border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+            {filteredHadis.map((h) => (
+              <div key={h.no} className="p-5 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span className="font-mono-num font-bold text-emerald-800">
+                    Hadis #{h.no}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-medium text-slate-700">Perawi: {h.perawi}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{h.riwayat}</span>
+                </div>
+                <p className="text-sm sm:text-base text-slate-900 leading-relaxed">
+                  “{h.ringkasan}”
+                </p>
               </div>
-              <p className="text-sm sm:text-base text-slate-900 leading-relaxed">
-                “{h.ringkasan}”
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
+          <SponsorLogosBar
+            label="Sponsor Pendukung Hadis Harian"
+            variant="light"
+            compact
+          />
         </div>
       )}
 

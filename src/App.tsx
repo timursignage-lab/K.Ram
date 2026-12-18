@@ -9,6 +9,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { AlarmOverlayModal } from './components/AlarmOverlayModal';
 import { EventView } from './components/EventView';
 import { HadisView } from './components/HadisView';
 import { HariIniView } from './components/HariIniView';
@@ -36,9 +37,12 @@ export default function App() {
     setSelectedHadisDay,
     isPlayingTestAlarm,
     activeAlarmBanner,
+    activeAlarmEvent,
     dismissAlarmBanner,
+    dismissAlarmEvent,
     toggleAlarm,
     toggleTestAlarm,
+    triggerBerbukaPreview,
     updateSettings,
     resetSettings,
     requestNotificationPermission,
@@ -53,6 +57,8 @@ export default function App() {
     incrementTasbih,
     resetTasbih,
     setTasbihTarget,
+    quizAnswers,
+    submitQuizAnswer,
   } = useRamadanStore();
 
   const navItems: {
@@ -123,10 +129,13 @@ export default function App() {
             selectedHadisDay={selectedHadisDay}
             isPlayingTestAlarm={isPlayingTestAlarm}
             todayIbadah={todayIbadah}
+            quizAnswers={quizAnswers}
             onSelectHadisDay={setSelectedHadisDay}
             onToggleAlarm={toggleAlarm}
             onToggleTestAlarm={toggleTestAlarm}
+            onTriggerBerbukaPreview={triggerBerbukaPreview}
             onToggleIbadah={toggleIbadah}
+            onSubmitQuizAnswer={submitQuizAnswer}
             onOpenEvent={() => setActiveTab('event')}
             onOpenSettings={() => setActiveTab('pengaturan')}
             onOpenHadisList={() => setActiveTab('hadis')}
@@ -180,8 +189,17 @@ export default function App() {
         )}
       </main>
 
-      {/* Active Alarm Banner */}
-      {activeAlarmBanner && (
+      {/* Alarm & Berbuka Sponsor Overlay */}
+      {activeAlarmEvent && (
+        <AlarmOverlayModal
+          alarm={activeAlarmEvent}
+          city={city}
+          onDismiss={dismissAlarmEvent}
+        />
+      )}
+
+      {/* Active Alarm Banner (fallback if overlay dismissed or other notice) */}
+      {activeAlarmBanner && !activeAlarmEvent && (
         <div
           role="alert"
           className="fixed bottom-20 md:bottom-6 right-4 z-50 rounded-2xl bg-[#065F46] text-white px-4 py-3 shadow-xl border border-emerald-700 flex items-center gap-3 max-w-sm"

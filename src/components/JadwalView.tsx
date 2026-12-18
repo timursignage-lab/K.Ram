@@ -10,6 +10,7 @@ import {
   formatTimeInZone,
 } from '../utils/prayerTimes';
 import { ResilientImage } from './ResilientImage';
+import { SponsorLogosBar } from './SponsorLogosBar';
 
 interface JadwalViewProps {
   city: CityLocation;
@@ -110,6 +111,12 @@ export const JadwalView: React.FC<JadwalViewProps> = ({
             <span>Ubah Kota / 1 Ramadan</span>
           </button>
         </div>
+
+        <SponsorLogosBar
+          label="Jadwal Sholat 5 Waktu · Didukung oleh"
+          variant="light"
+          compact
+        />
       </div>
 
       {/* Desktop Table */}

@@ -10,6 +10,7 @@ import {
   Download,
   MapPin,
   Share2,
+  Sunset,
   Ticket,
   Volume2,
   VolumeX,
@@ -40,7 +41,9 @@ import {
   buildWhatsappScheduleShareUrl,
   downloadRamadanSharePoster,
 } from '../utils/sharePoster';
+import { KuisHarianCard } from './KuisHarianCard';
 import { ResilientImage } from './ResilientImage';
+import { SponsorLogosBar } from './SponsorLogosBar';
 
 interface HariIniViewProps {
   city: CityLocation;
@@ -52,10 +55,13 @@ interface HariIniViewProps {
   selectedHadisDay: number;
   isPlayingTestAlarm: boolean;
   todayIbadah: Record<IbadahKey, boolean>;
+  quizAnswers: Record<number, number>;
   onSelectHadisDay: (day: number) => void;
   onToggleAlarm: (key: AlarmKey) => void;
   onToggleTestAlarm: () => void;
+  onTriggerBerbukaPreview: () => void;
   onToggleIbadah: (key: IbadahKey) => void;
+  onSubmitQuizAnswer: (day: number, optionIndex: number) => void;
   onOpenEvent: () => void;
   onOpenSettings: () => void;
   onOpenHadisList: () => void;
@@ -71,10 +77,13 @@ export const HariIniView: React.FC<HariIniViewProps> = ({
   selectedHadisDay,
   isPlayingTestAlarm,
   todayIbadah,
+  quizAnswers,
   onSelectHadisDay,
   onToggleAlarm,
   onToggleTestAlarm,
+  onTriggerBerbukaPreview,
   onToggleIbadah,
+  onSubmitQuizAnswer,
   onOpenEvent,
   onOpenSettings,
   onOpenHadisList,
@@ -248,7 +257,7 @@ export const HariIniView: React.FC<HariIniViewProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={onToggleTestAlarm}
@@ -260,6 +269,15 @@ export const HariIniView: React.FC<HariIniViewProps> = ({
                   <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 )}
                 <span>{isPlayingTestAlarm ? 'Hentikan Alarm' : 'Tes Alarm Sahur'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onTriggerBerbukaPreview}
+                className="min-h-[44px] px-4 inline-flex items-center gap-2 rounded-xl bg-amber-300 text-emerald-950 text-sm font-bold hover:bg-amber-200 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shadow-sm"
+              >
+                <Sunset className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Tes Berbuka</span>
               </button>
 
               <button
@@ -370,7 +388,25 @@ export const HariIniView: React.FC<HariIniViewProps> = ({
               </a>
             </div>
           </div>
+
+          {/* Separated Sponsor Pendukung Block */}
+          <div className="pt-4 border-t border-slate-100">
+            <SponsorLogosBar
+              label="Sponsor Pendukung Hadis Harian"
+              variant="light"
+              compact
+            />
+          </div>
         </section>
+
+        {/* Kuis Harian Dipersembahkan Oleh Sponsor */}
+        <KuisHarianCard
+          selectedDay={clampedDay}
+          quizAnswers={quizAnswers}
+          onSelectDay={onSelectHadisDay}
+          onSubmitAnswer={onSubmitQuizAnswer}
+          onOpenEvent={onOpenEvent}
+        />
 
         {/* Daily Ibadah Retention Checklist */}
         <section className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4">
@@ -486,6 +522,15 @@ export const HariIniView: React.FC<HariIniViewProps> = ({
               </div>
             );
           })}
+        </div>
+
+        {/* Sponsor Pendukung Jadwal Sholat 5 Waktu */}
+        <div className="px-5 py-4 border-t border-slate-100 bg-slate-50/70">
+          <SponsorLogosBar
+            label="Jadwal Sholat 5 Waktu · Didukung oleh"
+            variant="light"
+            compact
+          />
         </div>
       </aside>
     </div>

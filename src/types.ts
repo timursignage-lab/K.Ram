@@ -116,3 +116,18 @@ export type IbadahKey =
   | 'sedekah'
   | 'maghrib'
   | 'tarawih';
+
+export interface ActiveAlarmEvent {
+  key: AlarmKey;
+  label: string;
+  timeStr: string;
+  isDemo?: boolean;
+}
+
+export interface QuizQuestion {
+  day: number;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+}
